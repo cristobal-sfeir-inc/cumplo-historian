@@ -1,0 +1,17 @@
+services:
+  cumplo-historian:
+    image: cumplo-historian
+    env_file: .env
+    ports:
+      - 8000:8080
+    build:
+      context: .
+      target: development
+      secrets:
+        - cumplo_pypi_token
+    volumes:
+      - ./cumplo_historian:/app/cumplo_historian
+
+secrets:
+  cumplo_pypi_token:
+    environment: CUMPLO_PYPI_TOKEN
